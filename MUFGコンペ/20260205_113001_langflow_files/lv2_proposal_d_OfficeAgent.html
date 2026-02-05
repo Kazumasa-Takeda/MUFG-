@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfficeAgent X | グローバル・オフィス・ソリューションズ</title>
+    <meta name="description" content="エンタープライズ向け統合型オフィススイート「OfficeAgent X」。文書作成から表計算までをシームレスに統合し、グローバル規模での業務効率化を実現します。">
+    <style>
+        :root {
+            --primary-color: #003366; /* Deep Navy */
+            --secondary-color: #0055A4; /* Corporate Blue */
+            --accent-color: #C5A059; /* Elegant Gold */
+            --text-color: #333333;
+            --bg-light: #F4F6F9;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        /* Utility */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .btn { display: inline-block; padding: 14px 40px; text-decoration: none; border-radius: 4px; font-weight: bold; transition: all 0.3s; font-size: 16px; letter-spacing: 0.05em; }
+        .btn-primary { background: var(--secondary-color); color: var(--white); box-shadow: 0 4px 10px rgba(0,85,164,0.3); }
+        .btn-primary:hover { background: var(--primary-color); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,51,102,0.4); }
+        .btn-outline { background: transparent; border: 2px solid var(--white); color: var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--primary-color); }
+        .text-center { text-align: center; }
+        .section-padding { padding: 80px 0; }
+        .sub-title { color: var(--secondary-color); font-weight: bold; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 10px; }
+        h2 { font-size: 32px; margin-bottom: 40px; position: relative; padding-bottom: 20px; }
+        h2::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent-color); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        /* Header */
+        header { background: var(--white); border-bottom: 1px solid var(--border-color); padding: 20px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        body { padding-top: 80px; } /* Header height compensation */
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-color); letter-spacing: 0.5px; display: flex; align-items: center; }
+        .logo span { color: var(--secondary-color); margin-left: 5px; }
+        .nav-links a { color: var(--text-color); text-decoration: none; margin-left: 25px; font-size: 14px; font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--secondary-color); }
+        .nav-links .btn-login { background: var(--primary-color); color: var(--white); padding: 10px 20px; border-radius: 4px; }
+        .nav-links .btn-login:hover { background: var(--secondary-color); color: var(--white); }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #001f3f 0%, var(--primary-color) 100%); color: var(--white); padding: 120px 0 100px; text-align: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://via.placeholder.com/1920x800/003366/ffffff?text=Overlay') center/cover; opacity: 0.1; mix-blend-mode: overlay; }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 { font-size: 56px; margin-bottom: 25px; letter-spacing: 1px; line-height: 1.2; font-weight: 800; }
+        .hero p { font-size: 20px; max-width: 800px; margin: 0 auto 50px; opacity: 0.9; font-weight: 300; }
+        
+        /* KPI / Benefits */
+        .benefits { background: var(--white); position: relative; z-index: 10; margin-top: -50px; }
+        .kpi-container { background: var(--white); padding: 50px; border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center; }
+        .kpi-card { border-right: 1px solid var(--border-color); padding: 0 20px; }
+        .kpi-card:last-child { border-right: none; }
+        .kpi-value { font-size: 48px; font-weight: 800; color: var(--primary-color); display: block; margin-bottom: 5px; line-height: 1; }
+        .kpi-unit { font-size: 24px; font-weight: 600; }
+        .kpi-label { font-size: 16px; color: var(--secondary-color); font-weight: bold; margin-bottom: 15px; display: block; letter-spacing: 0.05em; }
+        .kpi-desc { font-size: 14px; color: #666; line-height: 1.6; }
+
+        /* Features */
+        .features { background: var(--bg-light); }
+        .feature-row { display: flex; align-items: stretch; gap: 60px; margin-bottom: 80px; }
+        .feature-row:last-child { margin-bottom: 0; }
+        .feature-row:nth-child(even) { flex-direction: row-reverse; }
+        .feature-text { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .feature-text h3 { color: var(--primary-color); font-size: 28px; margin-bottom: 20px; font-weight: bold; }
+        .feature-text p { margin-bottom: 20px; color: #555; }
+        .feature-list { list-style: none; padding: 0; margin: 0; }
+        .feature-list li { margin-bottom: 10px; padding-left: 25px; position: relative; font-weight: 600; color: var(--text-color); }
+        .feature-list li::before { content: '✓'; color: var(--accent-color); position: absolute; left: 0; top: 0; font-weight: bold; }
+        .feature-img { flex: 1; background: #ddd; min-height: 350px; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); overflow: hidden; }
+        .feature-placeholder { width: 100%; height: 100%; background: linear-gradient(45deg, #e6e9f0 0%, #eef1f5 100%); display: flex; align-items: center; justify-content: center; color: #999; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Security Section (New) */
+        .security-section { background: var(--primary-color); color: var(--white); text-align: center; }
+        .security-section h2 { color: var(--white); }
+        .security-section h2::after { background: var(--accent-color); }
+        .security-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 50px; text-align: left; }
+        .security-card { background: rgba(255,255,255,0.05); padding: 30px; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; }
+        .security-card h4 { font-size: 20px; margin-bottom: 15px; color: var(--accent-color); display: flex; align-items: center; }
+        .security-card p { font-size: 15px; opacity: 0.9; }
+
+        /* Case Study */
+        .case-study { background: var(--white); }
+        .case-box { background: var(--bg-light); border-left: 5px solid var(--primary-color); padding: 50px; border-radius: 0 8px 8px 0; display: flex; gap: 40px; align-items: center; }
+        .case-logo { width: 120px; height: 120px; background: #fff; color: #333; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; flex-shrink: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-radius: 4px; text-align: center; line-height: 1.2; }
+        .case-content blockquote { font-size: 18px; font-style: italic; color: #444; margin: 0 0 20px; line-height: 1.8; position: relative; }
+        .case-content blockquote::before { content: '“'; font-size: 60px; color: #ccc; position: absolute; top: -20px; left: -30px; z-index: -1; }
+        .case-profile { font-size: 14px; color: #666; }
+        .case-profile strong { color: var(--primary-color); font-weight: bold; }
+
+        /* FAQ (New) */
+        .faq-section { background: var(--bg-light); }
+        .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .faq-item { background: var(--white); padding: 30px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+        .faq-question { font-weight: bold; margin-bottom: 10px; color: var(--primary-color); display: flex; align-items: start; }
+        .faq-question::before { content: 'Q.'; color: var(--accent-color); margin-right: 10px; font-size: 18px; }
+        .faq-answer { font-size: 15px; color: #555; margin-left: 28px; }
+
+        /* Flow */
+        .flow-section { background: var(--white); }
+        .flow-steps { display: flex; justify-content: space-between; margin-top: 50px; position: relative; }
+        .flow-steps::before { content: ''; position: absolute; top: 25px; left: 15%; right: 15%; height: 2px; background: #eee; z-index: 0; }
+        .flow-step { width: 30%; text-align: center; position: relative; z-index: 1; padding: 0 20px; }
+        .step-number { width: 50px; height: 50px; background: var(--secondary-color); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,85,164,0.3); }
+        .flow-step h4 { font-size: 18px; margin-bottom: 10px; color: var(--text-color); }
+        .flow-step p { font-size: 14px; color: #666; }
+
+        /* CTA */
+        .cta-section { background: url('https://via.placeholder.com/1920x600/003366/000000?text=CTA+BG') center/cover; position: relative; padding: 100px 0; text-align: center; color: var(--white); }
+        .cta-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 51, 102, 0.9); }
+        .cta-content { position: relative; z-index: 1; }
+        .cta-title { font-size: 36px; font-weight: bold; margin-bottom: 20px; }
+        .cta-desc { font-size: 18px; opacity: 0.9; margin-bottom: 40px; }
+
+        /* Footer */
+        footer { background: #111; color: #aaa; padding: 80px 0 30px; font-size: 14px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 60px; }
+        .footer-col h4 { color: var(--white); margin-bottom: 25px; font-size: 16px; font-weight: bold; border-left: 3px solid var(--accent-color); padding-left: 15px; }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col a { color: #aaa; text-decoration: none; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--white); text-decoration: underline; }
+        .copyright { border-top: 1px solid #333; padding-top: 30px; text-align: center; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">Global Office <span>Solutions</span></div>
+            <nav class="nav-links">
+                <a href="#">製品一覧</a>
+                <a href="#">ソリューション</a>
+                <a href="#">導入事例</a>
+                <a href="#">パートナー</a>
+                <a href="#">サポート</a>
+                <a href="#" class="btn-login">契約者ログイン</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <span style="display:inline-block; padding: 5px 15px; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; font-size: 14px; margin-bottom: 20px; letter-spacing: 0.05em;">エンタープライズ向け統合オフィススイート</span>
+            <h1>統合が生み出す、真の生産性。<br>OfficeAgent X</h1>
+            <p>文書作成から表計算、プレゼンテーションまで。<br>グローバル企業が選ぶ、唯一のオールインワン・プラットフォーム。</p>
+            <div style="margin-top: 40px;">
+                <a href="#" class="btn btn-primary">資料ダウンロード (PDF)</a>
+                <a href="#" class="btn btn-outline" style="margin-left: 15px;">導入のご相談</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <div class="kpi-container">
+                <div class="text-center" style="margin-bottom: 40px;">
+                    <span class="sub-title">Why OfficeAgent X?</span>
+                    <h2 style="font-size: 28px; margin-bottom: 10px; border:none;">ビジネスを加速させる3つの数字</h2>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">稼働率保証 (SLA)</span>
+                        <span class="kpi-value">99.999<span class="kpi-unit">%</span></span>
+                        <p class="kpi-desc">24時間365日の有人サポート体制により、ミッションクリティカルな業務を絶対に停止させません。</p>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">ツール管理コスト削減</span>
+                        <span class="kpi-value">1/3<span class="kpi-unit"></span></span>
+                        <p class="kpi-desc">複数の単体ツールを包括的なSuite契約に集約。TCO（総保有コスト）を劇的に圧縮し、投資対効果を最大化します。</p>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">AI学習利用データ</span>
+                        <span class="kpi-value">Zero<span class="kpi-unit"></span></span>
+                        <p class="kpi-desc">お客様の機密データは、AIモデルの学習には一切使用されません。最高水準のデータプライバシーを保証します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <span class="sub-title">Our Features</span>
+                <h2>あらゆる業務を、ひとつの場所で</h2>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h3>圧倒的な「統合スイート」体験</h3>
+                    <p>「文書作成のためにアプリを切り替える」「表計算データをスライドに貼り付ける際のズレを直す」。そんな無駄な作業はもう不要です。OfficeAgent Xは全機能がシームレスに統合され、データはリアルタイムに同期されます。</p>
+                    <ul class="feature-list">
+                        <li>ドキュメント、表計算、スライド間の「スマートリンク」機能</li>
+                        <li>アプリを問わず統一されたUIによる学習コストの削減</li>
+                        <li>プロジェクト管理機能とのネイティブ連携</li>
+                    </ul>
+                </div>
+                <div class="feature-img">
+                    <div class="feature-placeholder">Integrated UI Image</div>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h3>既存資産を活かす、完全互換性</h3>
+                    <p>新しいツールの導入で最も懸念されるのが、過去のファイル資産の継承です。OfficeAgent Xは、業界標準のOfficeフォーマットとの完全な互換性を実現。レイアウト崩れを気にすることなく、スムーズな移行が可能です。</p>
+                    <ul class="feature-list">
+                        <li>docx, xlsx, pptx ファイルの忠実な再現</li>
+                        <li>マクロ・VBA資産の移行サポートツール提供</li>
+                        <li>社外パートナーとのファイル共有もストレスフリー</li>
+                    </ul>
+                </div>
+                <div class="feature-img">
+                    <div class="feature-placeholder">Compatibility Demo Image</div>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h3>グローバル展開を支えるインフラ</h3>
+                    <p>世界中に拠点を持つエンタープライズ企業のために、グローバル規模での高速アクセスを実現しました。海外拠点との共同編集も遅延なく行え、データは現地の法規制に準拠したリージョンで安全に管理されます。</p>
+                    <ul class="feature-list">
+                        <li>世界50以上のリージョンによる低レイテンシ接続</li>
+                        <li>多言語対応UIとリアルタイム翻訳機能</li>
+                        <li>GDPR等の国際的なデータ保護規則への準拠</li>
+                    </ul>
+                </div>
+                <div class="feature-img">
+                    <div class="feature-placeholder">Global Network Map</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="security-section section-padding">
+        <div class="container">
+            <span class="sub-title" style="color: rgba(255,255,255,0.7);">Security & Governance</span>
+            <h2>企業の信頼を守る、堅牢なセキュリティ</h2>
+            <div class="security-grid">
+                <div class="security-card">
+                    <h4>🔒 学習利用なし（No-Training Policy）</h4>
+                    <p>近年懸念される「AIによる入力データの学習利用」を、規約レベルで明確に禁止しています。お客様の知財や機密情報が外部に漏れることはありません。</p>
+                </div>
+                <div class="security-card">
+                    <h4>🌍 グローバルデータガバナンス</h4>
+                    <p>海外転送を伴うデータ処理においても、各国の法規制をクリアした安全なルートのみを使用。監査ログ機能により、データの流れを完全に透明化します。</p>
+                </div>
+                <div class="security-card">
+                    <h4>🛡 ゼロトラスト・アーキテクチャ</h4>
+                    <p>すべてのアクセスを「信頼しない」ことを前提とした厳格な認証基盤を採用。多要素認証（MFA）やSSO（シングルサインオン）に標準対応しています。</p>
+                </div>
+                <div class="security-card">
+                    <h4>⏱ 24時間365日 プレミアムサポート</h4>
+                    <p>大手ベンダーならではの充実したサポート体制。システムトラブルだけでなく、操作方法の質問まで、専任チームが即座に対応します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="case-study section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 50px;">
+                <span class="sub-title">Success Stories</span>
+                <h2 style="color: var(--primary-color);">導入事例</h2>
+            </div>
+            <div class="case-box">
+                <div class="case-logo">MFG<br>CORP</div>
+                <div class="case-content">
+                    <h3 style="margin: 0 0 15px 0; font-size: 24px;">大手製造業 A社様（従業員数 12,000名）</h3>
+                    <blockquote>
+                        以前は部門ごとに異なるツールを使っており、データの統合に多大な時間を要していました。OfficeAgent XのSuite契約により、全社で統一された環境が実現。特にグローバル拠点との連携スピードが飛躍的に向上し、意思決定の速度が3倍になりました。
+                    </blockquote>
+                    <p class="case-profile">
+                        <strong>課題:</strong> 部門間のツール分断とライセンス管理の複雑化<br>
+                        <strong>効果:</strong> 全社統一基盤の確立と、年間2,000時間の業務削減
+                    </p>
+                    <a href="#" style="color: var(--secondary-color); font-weight: bold; font-size: 14px; margin-top: 15px; display: inline-block;">事例詳細を読む &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 50px;">
+                <span class="sub-title">FAQ</span>
+                <h2 style="color: var(--primary-color);">よくあるご質問</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">既存のOfficeファイルはそのまま使えますか？</div>
+                    <div class="faq-answer">はい、完全互換性を備えておりますので、レイアウト崩れなくそのまま編集・保存が可能です。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">導入にかかる期間はどのくらいですか？</div>
+                    <div class="faq-answer">標準モデルで約3ヶ月です。設計・検証（PoC）を経て、段階的に全社展開を行うフェーズ分け導入を推奨しています。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">セキュリティ対策は十分ですか？</div>
+                    <div class="faq-answer">はい。データのAI学習利用の禁止、通信の暗号化、ISO/IEC 27001等の国際認証取得など、エンタープライズ基準を満たしています。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">費用体系について教えてください。</div>
+                    <div class="faq-answer">全機能を包括したSuite契約（5年総額 約1,500万円〜）となります。ユーザー数やオプションにより変動しますので、詳細はお見積もりください。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="flow-section section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 50px;">
+                <span class="sub-title">Flow</span>
+                <h2 style="color: var(--primary-color);">導入までの流れ</h2>
+            </div>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <h4>ヒアリング・設計</h4>
+                    <p>現在の業務フローやIT環境を詳細に分析し、<br>最適なSuite構成と移行計画をご提案します。</p>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <h4>検証 (PoC)</h4>
+                    <p>一部署でのパイロット運用を通じて、<br>グローバル環境での動作や互換性を確認します。</p>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <h4>全社展開・運用</h4>
+                    <p>Suiteライセンスを全社適用します。<br>導入後も24時間サポートが安定稼働を支えます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2 class="cta-title">ビジネスの基盤を、次世代へ。</h2>
+            <p class="cta-desc">OfficeAgent Xは、企業の成長を支えるパートナーです。<br>詳細な機能や導入事例をまとめた資料をご用意しています。</p>
+            <div>
+                <a href="#" class="btn btn-primary" style="background: var(--accent-color); color: #000; border: none;">資料をダウンロードする</a>
+                <a href="#" class="btn btn-outline" style="margin-left: 20px;">お問い合わせ</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>製品・サービス</h4>
+                    <ul>
+                        <li><a href="#">OfficeAgent X</a></li>
+                        <li><a href="#">Enterprise Cloud</a></li>
+                        <li><a href="#">Security Plus</a></li>
+                        <li><a href="#">価格表 (Suite)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>会社情報</h4>
+                    <ul>
+                        <li><a href="#">会社概要</a></li>
+                        <li><a href="#">経営理念</a></li>
+                        <li><a href="#">IR情報</a></li>
+                        <li><a href="#">採用情報</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>サポート・お問い合わせ</h4>
+                    <ul>
+                        <li><a href="#">サポートセンター</a></li>
+                        <li><a href="#">よくある質問</a></li>
+                        <li><a href="#">コンサルティング依頼</a></li>
+                        <li><a href="#">パートナー募集</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>法的情報</h4>
+                    <ul>
+                        <li><a href="#">プライバシーポリシー</a></li>
+                        <li><a href="#">利用規約</a></li>
+                        <li><a href="#">特定商取引法に基づく表記</a></li>
+                        <li><a href="#">情報セキュリティ基本方針</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Global Office Solutions. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

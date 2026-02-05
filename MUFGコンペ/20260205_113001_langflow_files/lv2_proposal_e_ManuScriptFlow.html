@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManuScript Flow | 思考を整理し、合意を加速するドキュメント支援AI</title>
+    <style>
+        :root {
+            --primary: #00897B; /* Teal */
+            --secondary: #26A69A;
+            --accent: #FF7043; /* Soft Orange for CTA */
+            --bg-light: #F4F8F8;
+            --text-dark: #333333;
+            --white: #FFFFFF;
+        }
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        /* Header & Nav */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .logo span { color: var(--text-dark); margin-left: 5px; }
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .btn-cta {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-cta:hover { background-color: #E64A19; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #E0F2F1 0%, #FFFFFF 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        .hero p {
+            font-size: 18px;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* Problems Section */
+        .section { padding: 80px 20px; }
+        .bg-light { background-color: var(--bg-light); }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { color: var(--primary); margin-top: 0; }
+
+        /* KPI Section */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        .kpi-item h4 { font-size: 48px; color: var(--accent); margin: 0; font-weight: 800; }
+        .kpi-item p { font-weight: bold; color: #555; }
+
+        /* Feature Detail */
+        .feature-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            gap: 40px;
+        }
+        .feature-row:nth-child(even) { flex-direction: row-reverse; }
+        .feature-text { flex: 1; }
+        .feature-img { 
+            flex: 1; 
+            background: #eee; 
+            height: 300px; 
+            border-radius: 8px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            color: #aaa;
+        }
+
+        /* Pricing */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .pricing-table th { background: var(--primary); color: white; padding: 20px; }
+        .pricing-table td { padding: 15px; border-bottom: 1px solid #eee; text-align: center; }
+        .price-tag { font-size: 24px; font-weight: bold; color: var(--text-dark); }
+
+        /* Footer */
+        footer {
+            background-color: #263238;
+            color: #cfd8dc;
+            padding: 60px 20px 20px;
+            font-size: 14px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+        .footer-col h4 { color: white; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: #cfd8dc; text-decoration: none; }
+        .footer-col a:hover { color: white; }
+        .copyright { text-align: center; border-top: 1px solid #455A64; padding-top: 20px; }
+
+        @media (max-width: 768px) {
+            .kpi-grid { grid-template-columns: 1fr 1fr; }
+            .feature-row { flex-direction: column; }
+            .feature-row:nth-child(even) { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">ManuScript<span>Flow</span></a>
+            <nav class="nav-links">
+                <a href="#features">機能紹介</a>
+                <a href="#kpi">導入効果</a>
+                <a href="#pricing">料金プラン</a>
+                <a href="#case">導入事例</a>
+                <a href="#company">企業情報</a>
+                <a href="#" class="btn-cta">お問い合わせ・デモ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>AIは「書く」から「考える」パートナーへ</h1>
+            <p>
+                ManuScript Flowは、生成AIの利便性と人間中心設計を融合。<br>
+                文章の自動生成ではなく、論点整理・構成チェックに特化し、<br>
+                ビジネス文書の「誤情報リスク」をゼロに近づけます。
+            </p>
+            <div>
+                <a href="#" class="btn-cta" style="padding: 15px 40px; font-size: 18px;">無料でデモを依頼する</a>
+                <p style="margin-top:10px; font-size:12px;">※導入相談はオンラインで完結します</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">ドキュメント作成の現場で、<br>こんなお悩みありませんか？</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>⚠️ AIの誤情報が怖い</h3>
+                    <p>生成AIに頼ると、もっともらしい嘘（ハルシネーション）が混入し、ファクトチェックに逆に時間がかかる。</p>
+                </div>
+                <div class="card">
+                    <h3>🔄 手戻りが終わらない</h3>
+                    <p>「論点がズレている」「根拠が薄い」といった指摘が後出しで発生し、修正の往復で疲弊している。</p>
+                </div>
+                <div class="card">
+                    <h3>📉 品質の属人化</h3>
+                    <p>担当者によって資料の構成や説得力にバラつきがあり、組織としてのナレッジが蓄積されない。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="kpi">
+        <div class="container">
+            <h2 class="section-title">ManuScript Flowが実現する<br>圧倒的な業務改善効果</h2>
+            <div class="kpi-grid">
+                <div class="kpi-item">
+                    <h4>30%</h4>
+                    <p>レビュー工数削減</p>
+                </div>
+                <div class="kpi-item">
+                    <h4>-1回</h4>
+                    <p>修正ラウンド短縮</p>
+                </div>
+                <div class="kpi-item">
+                    <h4>Standard</h4>
+                    <p>品質の平準化</p>
+                </div>
+                <div class="kpi-item">
+                    <h4>Speed</h4>
+                    <p>新人立ち上がり短縮</p>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:30px; color:#888;">※弊社導入モデルに基づく試算値です。導入後にダッシュボードで効果を可視化できます。</p>
+        </div>
+    </section>
+
+    <section class="section bg-light" id="features">
+        <div class="container">
+            <h2 class="section-title">選ばれる3つの理由</h2>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h3>1. 「完成」ではなく「合意」を導く</h3>
+                    <p>いきなり文章を書くのではなく、目的・読み手に合わせた論点（MECE/ピラミッド構造）をAIが提案。上司や決裁者との合意形成に必要な要素を過不足なく洗い出します。</p>
+                </div>
+                <div class="feature-img">
+                    <img src="https://placehold.co/400x300/e0f2f1/00897b?text=Structure+Suggestion" alt="構成提案イメージ" style="max-width:100%; border-radius:8px;">
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h3>2. 思考プロセスを資産化する</h3>
+                    <p>「なぜこの結論になったのか」という検討過程（ログ）を自動保存。監査対応や将来の再検討時に、強力なエビデンスとして機能します。属人化しやすい「熟練者の思考」も残せます。</p>
+                </div>
+                <div class="feature-img">
+                    <img src="https://placehold.co/400x300/e0f2f1/00897b?text=Thinking+Log" alt="思考ログイメージ" style="max-width:100%; border-radius:8px;">
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h3>3. 国内環境・セキュアな設計</h3>
+                    <p>学習データとして利用されない国内リージョンでのデータ管理を徹底。金融・公共機関レベルのセキュリティ要件にも対応可能な安心設計です。</p>
+                </div>
+                <div class="feature-img">
+                    <img src="https://placehold.co/400x300/e0f2f1/00897b?text=Secure+Cloud" alt="セキュリティイメージ" style="max-width:100%; border-radius:8px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">導入プラン</h2>
+            <p style="text-align:center; margin-bottom:30px;">品質改善と人材育成を同時に実現するリーズナブルな設定です。</p>
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>費目</th>
+                        <th>価格</th>
+                        <th>内容</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>初期導入費用</td>
+                        <td><span class="price-tag">300,000円</span></td>
+                        <td>管理者設定、主要ドキュメントのテンプレート化支援（最大5種）を含みます。</td>
+                    </tr>
+                    <tr>
+                        <td>月額利用料</td>
+                        <td><span class="price-tag">2,500円</span> /ID</td>
+                        <td>5IDからご利用可能。全ての機能をご利用いただけます。</td>
+                    </tr>
+                    <tr>
+                        <td>SSOオプション</td>
+                        <td><span class="price-tag">50,000円</span> /月</td>
+                        <td>SAML連携によるセキュアなログイン管理を提供します。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">導入までの流れ</h2>
+            <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="card" style="text-align:center;">
+                    <div style="font-size:30px; margin-bottom:10px;">Week 1</div>
+                    <h3>設計・ヒアリング</h3>
+                    <p>現状の課題資料を分析し、貴社専用の「構成テンプレート」を作成します。</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div style="font-size:30px; margin-bottom:10px;">Week 2</div>
+                    <h3>本番運用</h3>
+                    <p>全社展開開始。定着化に向けたカスタマーサクセス支援がスタートします。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color:white; font-size:20px;">ManuScript Flow</a>
+                <p style="font-size:12px; margin-top:10px;">
+                    ヒューマンデザイン株式会社<br>
+                    人間中心設計で、<br>ビジネスの意思決定を進化させる。
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>製品情報</h4>
+                <ul>
+                    <li><a href="#">機能一覧</a></li>
+                    <li><a href="#">料金プラン</a></li>
+                    <li><a href="#">セキュリティ仕様</a></li>
+                    <li><a href="#">推奨環境</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>サポート</h4>
+                <ul>
+                    <li><a href="#">ヘルプセンター</a></li>
+                    <li><a href="#">開発者API</a></li>
+                    <li><a href="#">運用ガイドライン</a></li>
+                    <li><a href="#">お問い合わせ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>会社情報</h4>
+                <ul>
+                    <li><a href="#">会社概要</a></li>
+                    <li><a href="#">採用情報</a></li>
+                    <li><a href="#">パートナープログラム</a></li>
+                    <li><a href="#">プライバシーポリシー</a></li>
+                    <li><a href="#">特定商取引法に基づく表記</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Human Design Co., Ltd. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
+    

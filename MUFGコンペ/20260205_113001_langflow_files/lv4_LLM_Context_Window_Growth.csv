@@ -1,0 +1,6 @@
+Year,Max_Context_Window_Tokens,Representative_Model
+2021,2048,GPT-3
+2022,8192,GPT-4 (Early)
+2023,128000,GPT-4 Turbo
+2024,1000000,Gemini 1.5 Pro
+2025,2000000,Gemini 1.5 / Claude Next
